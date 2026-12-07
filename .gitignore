@@ -1,0 +1,7 @@
+firmware/TacoBellTracker/secrets.h
+firmware/TacoBellTracker/root_ca.h
+.firebase/
+node_modules/
+.arduino-user/
+.build/
+tools/arduino-cli.local.yaml

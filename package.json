@@ -1,0 +1,6 @@
+{
+  "name": "taco-bell-tracker",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node tests/navigation.mjs && node tests/relay.mjs" }
+}

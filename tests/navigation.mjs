@@ -1,0 +1,21 @@
+// Run with: node tests/navigation.mjs
+import assert from 'node:assert/strict';
+import {bearing, distance, ledFor, validPlace} from '../web/navigation.js';
+const origin={lat:0,lon:0};
+assert.equal(bearing(origin,{lat:1,lon:0}),0);
+assert.equal(bearing(origin,{lat:0,lon:1}),90);
+assert.equal(bearing(origin,{lat:-1,lon:0}),180);
+assert.equal(bearing(origin,{lat:0,lon:-1}),270);
+assert.equal(distance(origin,origin),0);
+assert.ok(Math.abs(distance(origin,{lat:0,lon:1})-111195)<1);
+assert.ok(distance({lat:0,lon:179.9},{lat:0,lon:-179.9})<23000);
+assert.ok(Number.isFinite(distance(origin,{lat:0,lon:180})));
+for(let i=0;i<8;i++) assert.equal(ledFor(i*45,0),i);
+assert.equal(ledFor(0,90),6);
+assert.equal(ledFor(359,0),0);
+assert.equal(ledFor(0,359),0);
+assert.equal(ledFor(22.49,0),0);
+assert.equal(ledFor(22.5,0),1);
+assert.equal(validPlace({name:'Test',lat:91,lon:0}),false);
+assert.equal(validPlace({name:'Test',lat:34,lon:-118}),true);
+console.log('Navigation tests passed.');

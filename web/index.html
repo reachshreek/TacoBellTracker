@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Taco Bell Tracker</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><span class="eyebrow">LOS ANGELES · USC</span><h1>Taco Bell Tracker</h1><p>Find your bearing. Follow the lights.</p></header>
+<section><h2>Your compass</h2><div id="ring" class="ring" aria-label="LED preview"></div><p id="reading" role="status">Ready when you are.</p><p id="relay" role="status">Connecting…</p><button id="navigate">Find nearest Taco Bell</button><button id="stop" class="secondary">Stop</button><p id="sensor" role="status">Hold your phone flat and keep this page open.</p></section>
+<section><h2>Nearby destinations</h2>
+<p id="catalog" role="status">Loading Los Angeles locations…</p><p><a href="https://locations.tacobell.com/ca/los-angeles.html" target="_blank" rel="noopener">Source: Taco Bell’s Los Angeles directory</a> · snapshot December 5, 2026. Includes USC-area locations; not an exhaustive LA County list. Opening hours are not checked.</p>
+</section><details><summary>Testing & adjustments</summary><section><h2>Test the lights</h2><p>Directions are relative to the phone’s top edge. Instructions sent confirms the server received them, not that the board lit up.</p><div id="manual" class="buttons"></div><button id="arrival">Test green arrival light</button></section><section><h2>Destination & mounting</h2><label><input id="useManual" type="checkbox"> Use manual destination instead of the location list</label>
+<label>Destination name<input id="destinationName" value="My Taco Bell"></label><div class="columns"><label>Latitude<input id="lat" type="number" min="-90" max="90" step="any"></label><label>Longitude<input id="lon" type="number" min="-180" max="180" step="any"></label></div>
+<label>Heading correction (degrees)<input id="offset" type="number" value="0" min="-360" max="360"></label>
+<label>Load destinations JSON<input id="places" type="file" accept=".json,application/json"></label><p>The nearest entry in your list is selected when navigation starts.</p></section></details>
+<footer>Keep your phone flat, portrait, and unlocked. The arrow points straight toward your destination, not along a walking route. Green flashes when you’re close enough to arrive.</footer>
+</main><script type="module" src="app.js"></script></body></html>
