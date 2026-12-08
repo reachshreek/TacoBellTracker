@@ -27,4 +27,16 @@ await assert.rejects(mismatch.connect('wrong-token'),/different tracker/);
 assert.deepEqual(values,before);
 const offline=createRelay(config,storage,async()=>({ok:false,status:403,json:async()=>({})}));
 await assert.rejects(offline.connect(),/403/);
+let selection = null;
+const selector = createRelay(config, storage, async (url, options) => {
+  if (url.includes('securetoken.googleapis.com')) return fetcher(url, options);
+  assert.ok(url.includes('/devices/device-1/selection.json?auth='));
+  assert.equal(options.method, undefined);
+  return {ok: true, json: async () => selection};
+});
+assert.equal(await selector.readSelection(), 0);
+selection = 4;
+assert.equal(await selector.readSelection(), 4);
+selection = '4';
+await assert.rejects(selector.readSelection(), /Invalid selection count/);
 console.log('Relay configuration, private-link setup, persistence, and account isolation tests passed.');

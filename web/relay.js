@@ -9,6 +9,7 @@ export function createRelay(config, storage, fetcher = fetch) {
   const database = validateConfig(config);
   const storageKey = 'taco-tracker-session:' + database + ':' + config.deviceUid;
   let refreshToken = storage.getItem(storageKey), idToken = null, expiresAt = 0;
+  let refreshing;
   async function json(url, options) {
     const response = await fetcher(url, {...options, signal: AbortSignal.timeout(8000)});
     const data = await response.json();
@@ -27,11 +28,23 @@ export function createRelay(config, storage, fetcher = fetch) {
     idToken = data.id_token;
     expiresAt = Date.now() + Number(data.expires_in) * 1000 - 60000;
   }
+  async function deviceUrl(field) {
+    if (!idToken || Date.now() >= expiresAt) {
+      refreshing ??= refresh().finally(() => { refreshing = null; });
+      await refreshing;
+    }
+    return database + '/devices/' + encodeURIComponent(config.deviceUid) + '/' + field + '.json?auth=' + encodeURIComponent(idToken);
+  }
   return {
     connect: token => refresh(token),
+    async readSelection() {
+      const count = await json(await deviceUrl('selection'));
+      if (count === null) return 0;
+      if (!Number.isSafeInteger(count) || count < 0) throw new Error('Invalid selection count.');
+      return count;
+    },
     async send(command) {
-      if (!idToken || Date.now() >= expiresAt) await refresh();
-      return json(database + '/devices/' + encodeURIComponent(config.deviceUid) + '/command.json?auth=' + encodeURIComponent(idToken), {
+      return json(await deviceUrl('command'), {
         method: 'PUT', headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({...command, updatedAt: {'.sv': 'timestamp'}})
       });
